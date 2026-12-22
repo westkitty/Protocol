@@ -1,0 +1,18 @@
+{
+  "name": "Protocol — Scene Library",
+  "short_name": "Protocol",
+  "description": "Privacy-first structured scene library and negotiation templates.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
