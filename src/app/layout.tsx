@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import { AppProvider } from "@/context/AppContext";
 import { Header } from "@/components/Header";
@@ -24,6 +24,18 @@ export const metadata: Metadata = {
   title: "Protocol — Scene Library & Negotiation Templates",
   description:
     "Privacy-first structured scene library, negotiation checklists, partner comparison, and offline Markdown exports.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "Protocol",
+    statusBarStyle: "black-translucent",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#070709",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -56,6 +68,15 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
+      <head>
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js')})}`,
+          }}
+        />
+      </head>
       <body className="antialiased bg-[#070709] text-[#F5F5F7] flex flex-col min-h-screen">
         <AppProvider>
           <Header scenes={sceneIndex} />
