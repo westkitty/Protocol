@@ -1,30 +1,49 @@
 # Protocol — Gay Scene Library & Negotiation Templates
 
-A privacy-first, local-first toolkit of **55 structured scene plans, language packs, a 55-task library, negotiation checklists, partner comparison links, and offline Markdown exports** built for adult gay male kink dynamics.
+A privacy-first, local-first toolkit of structured scene plans, language packs, task libraries, negotiation checklists, partner comparison links, and offline Markdown exports built for adult gay male kink dynamics.
+
+## Install on your phone (Android)
+
+The app is a static PWA. Once hosted (or served locally), you can install it and use it offline.
+
+### Option A — GitHub Pages (easiest ongoing)
+
+1. On your computer: clone the repo, run `npm install && npm run build`.
+2. The static site is in the `out/` folder.
+3. Push the contents of `out/` to a `gh-pages` branch (or use any static host).
+4. On your phone, open the site in Chrome.
+5. Tap the menu (three dots) → **Add to Home screen** / **Install app**.
+6. It installs like a normal app and works offline after the first load.
+
+### Option B — Local network (no hosting)
+
+1. On your computer: `npm install && npm run build && npx serve out -l 3000`.
+2. Find your computer’s local IP (e.g. `192.168.1.42`).
+3. On your phone (same Wi-Fi), open `http://192.168.1.42:3000`.
+4. Add to Home screen the same way.
+
+### Option C — Just the content offline
+
+Download the repo ZIP and open the Markdown files in `content/scenes/` with any reader. No build required.
+
+---
 
 ## Core Architecture
 
-- **55 Structured Markdown + YAML Scenes** (`content/scenes/`): Organized across 8 categories (Negotiation & Foundation, Pup Play & Training, Ownership/Collar/Protocol, Leather & Gear, Service & Structured Time, Denial/Control/Challenge, Impact/Bondage/Sensation, and Supporting Modules).
-- **Language Packs** (`content/language-packs/`) and **Task Libraries** (`content/task-libraries/`): Modular phrase packs and a reusable 55-task service/pup/inspection library, shown on the library home and included in the offline Markdown export.
-- **Zero Server Storage**:
-  - In-progress checklists and private post-scene notes persist strictly in browser `localStorage` (`protocol_draft_<sceneId>`, `protocol_saved_scenes`).
-  - Partner Share Links compress responses via `lz-string` directly into the URL hash fragment (`#share=...`) and expire automatically after 72 hours.
-- **Live Scene Conductor** (`src/components/SceneTimer.tsx`, `src/lib/conductor.ts`): Beat-synchronized timer with live beat progress, prev/next beat stepping, configurable check-in alerts, and optional Web Audio chime.
-- **Offline & Print-First**: Static Next.js export (`output: "export"`), one-click `.md` export (Obsidian-compatible), full-library Markdown bundle, and print-optimized `@media print` layouts.
+- Structured Markdown + YAML scenes in `content/scenes/`.
+- Language packs and task libraries.
+- Zero server storage: checklists and notes stay in `localStorage`.
+- Partner share links are compressed into the URL hash.
+- Static export (`output: "export"`) + PWA manifest and service worker for offline use.
 
-## Development & Verification
+## Development
 
 ```bash
 npm install
-npm run validate:scenes   # Validate all scene, language-pack, and task-library Markdown+YAML templates
-npm test                  # Run Node unit test suite (tests/core.test.mjs)
-npx tsc --noEmit          # TypeScript strict check
-npm run lint              # ESLint check
-npm run build             # Build static export into out/
-```
-
-Serve the built static export locally:
-
-```bash
-npx serve out
+npm run validate:scenes
+npm test
+npx tsc --noEmit
+npm run lint
+npm run build          # produces out/
+npx serve out          # local preview
 ```
