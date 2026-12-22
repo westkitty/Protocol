@@ -78,6 +78,14 @@ export const CATEGORIES: readonly CategoryMeta[] = [
     icon: "Flame",
   },
   {
+    slug: "psycho-sexual",
+    name: "Psycho-Sexual Play",
+    discreetName: "Psychological & Verbal Control",
+    description:
+      "Dialogue-driven control, ownership language, tease and denial sequences, and breath-directed structures.",
+    icon: "MessageSquare",
+  },
+  {
     slug: "supporting-modules",
     name: "Supporting Modules",
     discreetName: "Reference & Debrief Cards",
