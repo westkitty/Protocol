@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Eye, EyeOff, BookOpen, GitCompare, FolderHeart, Settings, Search } from "lucide-react";
+import { Eye, EyeOff, BookOpen, GitCompare, FolderHeart, Settings, Search, Shuffle } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { BrandMark } from "./BrandMark";
 import { CommandPalette, type SceneIndexItem } from "./CommandPalette";
@@ -41,6 +41,7 @@ export function Header({ scenes = [] }: { scenes?: SceneIndexItem[] }) {
 
   const navItems = [
     { href: "/", label: "Library", shortLabel: "Library", icon: BookOpen },
+    { href: "/random", label: "Randomizer", shortLabel: "Random", icon: Shuffle },
     { href: "/compare", label: "Partner Compare", shortLabel: "Compare", icon: GitCompare },
     {
       href: "/library",
@@ -132,10 +133,10 @@ export function Header({ scenes = [] }: { scenes?: SceneIndexItem[] }) {
         onClose={() => setPaletteOpen(false)}
       />
 
-      {/* Mobile Bottom Tab Navigation (zero horizontal clipping, 48px+ thumb targets) */}
+      {/* Mobile Bottom Tab Navigation */}
       <nav
         aria-label="Mobile Primary"
-        className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#27272F] bg-[#070709] shadow-[0_-4px_20px_rgba(0,0,0,0.75)] grid grid-cols-4 gap-1 p-1.5 glow-rail"
+        className="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#27272F] bg-[#070709] shadow-[0_-4px_20px_rgba(0,0,0,0.75)] grid grid-cols-5 gap-1 p-1.5 glow-rail"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
