@@ -8,6 +8,8 @@ import { getAllResources } from "@/lib/resources";
 import { resourceHref, resourceKindLabel } from "@/lib/resource-meta";
 import "./globals.css";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 const barlow = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["600", "700"],
@@ -24,7 +26,7 @@ export const metadata: Metadata = {
   title: "Protocol — Scene Library & Negotiation Templates",
   description:
     "Privacy-first structured scene library, negotiation checklists, partner comparison, and offline Markdown exports.",
-  manifest: "/manifest.json",
+  manifest: `${basePath}/manifest.json`,
   appleWebApp: {
     capable: true,
     title: "Protocol",
@@ -69,11 +71,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
       <head>
-        <link rel="manifest" href="/manifest.json" />
+        <link rel="manifest" href={`${basePath}/manifest.json`} />
         <meta name="mobile-web-app-capable" content="yes" />
+        <link rel="apple-touch-icon" href={`${basePath}/icon.svg`} />
         <script
           dangerouslySetInnerHTML={{
-            __html: `if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js')})}`,
+            __html: `if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('${basePath}/sw.js',{scope:'${basePath}/'})})}`,
           }}
         />
       </head>
